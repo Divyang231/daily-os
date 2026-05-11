@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<meta name="theme-color" content="#0f0f0f">
+<meta name="theme-color" content="#faf7f0">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Daily OS">
 <title>Daily OS</title>
 <link rel="manifest" href="manifest.json">
@@ -14,21 +14,24 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #0c0c0c;
-  --surface: #161616;
-  --surface2: #1e1e1e;
-  --border: #2a2a2a;
-  --border2: #333;
-  --text: #f0ede8;
-  --text2: #888;
-  --text3: #555;
-  --accent: #c8f060;
-  --accent2: #a8d040;
-  --purple: #b8a9f8;
-  --amber: #f5c842;
-  --teal: #4ecfaa;
-  --coral: #f07860;
-  --blue: #60a8f0;
+  /* Light theme — cream/white/gray with pastel accents */
+  --bg: #faf7f0;
+  --surface: #ffffff;
+  --surface2: #f3efe5;
+  --border: #e8e3d4;
+  --border2: #d4cebf;
+  --text: #1a1a1a;
+  --text2: #6b6b6b;
+  --text3: #a8a39a;
+  --accent: #9ec963;        /* pastel sage — primary */
+  --accent2: #7ea843;       /* darker sage for active */
+  --accent-soft: rgba(158,201,99,.18);
+  --purple: #a594d8;        /* pastel lavender */
+  --purple-soft: rgba(165,148,216,.16);
+  --amber: #e8b04d;         /* pastel mustard */
+  --teal: #5fb89a;          /* pastel mint */
+  --coral: #e58973;         /* pastel coral */
+  --blue: #7ab6e0;          /* pastel sky */
   --radius: 12px;
   --radius-sm: 8px;
   --tab-h: 64px;
@@ -42,14 +45,14 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Syne',
 .header-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:4px}
 .day-name{font-size:28px;font-weight:700;letter-spacing:-0.5px;line-height:1}
 .date-str{font-size:12px;color:var(--text3);font-family:'DM Mono',monospace;margin-top:4px}
-.clock{font-size:22px;font-weight:600;font-family:'DM Mono',monospace;color:var(--accent);letter-spacing:-1px}
+.clock{font-size:22px;font-weight:600;font-family:'DM Mono',monospace;color:var(--accent2);letter-spacing:-1px}
 .sync-status{font-size:10px;font-family:'DM Mono',monospace;margin-top:3px;text-align:right}
 .sync-ok{color:var(--teal)}.sync-err{color:var(--coral)}.sync-ing{color:var(--amber)}
 
 /* Metrics */
 .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 20px 16px;flex-shrink:0}
 .metric{background:var(--surface);border-radius:var(--radius-sm);padding:10px 8px;text-align:center;border:0.5px solid var(--border)}
-.metric-val{font-size:20px;font-weight:700;font-family:'DM Mono',monospace;line-height:1}
+.metric-val{font-size:20px;font-weight:700;font-family:'DM Mono',monospace;line-height:1;color:var(--text)}
 .metric-label{font-size:9px;color:var(--text3);margin-top:3px;text-transform:uppercase;letter-spacing:.05em}
 
 /* Progress bar */
@@ -61,8 +64,8 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Syne',
 
 /* Tabs */
 .tab-bar{display:flex;background:var(--surface);border-top:0.5px solid var(--border);flex-shrink:0;height:var(--tab-h)}
-.tab-btn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:none;border:none;color:var(--text3);cursor:pointer;font-family:'Syne',sans-serif;font-size:10px;font-weight:500;transition:color .2s;padding:8px 4px}
-.tab-btn.active{color:var(--accent)}
+.tab-btn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:none;border:none;color:var(--text3);cursor:pointer;font-family:'Syne',sans-serif;font-size:10px;font-weight:500;transition:color .2s;padding:8px 2px}
+.tab-btn.active{color:var(--accent2)}
 .tab-btn svg{width:20px;height:20px;stroke-width:1.8}
 
 /* Pages */
@@ -81,13 +84,13 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Syne',
 .block-content{flex:1;min-width:0}
 .block-title{font-size:14px;font-weight:600;line-height:1.3;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .block-title.done{text-decoration:line-through;color:var(--text3)}
-.now-badge{font-size:9px;font-weight:600;background:var(--amber);color:#000;padding:2px 6px;border-radius:20px;letter-spacing:.04em;flex-shrink:0}
+.now-badge{font-size:9px;font-weight:600;background:var(--amber);color:#fff;padding:2px 6px;border-radius:20px;letter-spacing:.04em;flex-shrink:0}
 .block-sub{font-size:11px;color:var(--text2);margin-top:2px;line-height:1.4}
-.pri-chip{font-size:10px;font-weight:500;background:rgba(184,169,248,.12);color:var(--purple);padding:3px 8px;border-radius:20px;border:0.5px solid rgba(184,169,248,.25);margin-top:5px;display:inline-block;line-height:1.4;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.check-btn{width:24px;height:24px;border-radius:6px;border:0.5px solid var(--border2);background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;transition:all .2s}
+.pri-chip{font-size:10px;font-weight:500;background:var(--purple-soft);color:#6a52b8;padding:3px 8px;border-radius:20px;border:0.5px solid rgba(165,148,216,.35);margin-top:5px;display:inline-block;line-height:1.4;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.check-btn{width:24px;height:24px;border-radius:6px;border:0.5px solid var(--border2);background:var(--surface);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;transition:all .2s}
 .check-btn.done{background:var(--accent);border-color:var(--accent)}
 .check-btn svg{width:13px;height:13px;stroke:var(--text3);stroke-width:2.5}
-.check-btn.done svg{stroke:#000}
+.check-btn.done svg{stroke:#fff}
 
 /* Cards */
 .card{background:var(--surface);border:0.5px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:12px}
@@ -95,16 +98,16 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Syne',
 .section-title{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--text3);margin:16px 0 8px}
 
 /* Inputs */
-input[type=text],textarea{background:var(--surface2);border:0.5px solid var(--border2);border-radius:var(--radius-sm);color:var(--text);font-family:'Syne',sans-serif;font-size:13px;padding:10px 12px;width:100%;outline:none;transition:border-color .2s}
-input[type=text]:focus,textarea:focus{border-color:var(--accent)}
+input[type=text],textarea{background:var(--surface);border:0.5px solid var(--border2);border-radius:var(--radius-sm);color:var(--text);font-family:'Syne',sans-serif;font-size:13px;padding:10px 12px;width:100%;outline:none;transition:border-color .2s}
+input[type=text]:focus,textarea:focus{border-color:var(--accent2)}
 textarea{resize:none;line-height:1.5}
 input::placeholder,textarea::placeholder{color:var(--text3)}
 
 /* Buttons */
-.btn{background:var(--accent);color:#000;border:none;border-radius:var(--radius-sm);font-family:'Syne',sans-serif;font-size:13px;font-weight:600;padding:12px 20px;cursor:pointer;width:100%;transition:opacity .2s;letter-spacing:.01em}
-.btn:active{opacity:.8}
-.btn-ghost{background:none;border:0.5px solid var(--border2);color:var(--text2);border-radius:var(--radius-sm);font-family:'Syne',sans-serif;font-size:12px;padding:8px 14px;cursor:pointer;transition:all .2s}
-.btn-ghost:active{border-color:var(--accent);color:var(--accent)}
+.btn{background:var(--accent);color:#1a1a1a;border:none;border-radius:var(--radius-sm);font-family:'Syne',sans-serif;font-size:13px;font-weight:600;padding:12px 20px;cursor:pointer;width:100%;transition:opacity .2s,background .2s;letter-spacing:.01em}
+.btn:active{opacity:.85;background:var(--accent2)}
+.btn-ghost{background:var(--surface);border:0.5px solid var(--border2);color:var(--text2);border-radius:var(--radius-sm);font-family:'Syne',sans-serif;font-size:12px;padding:8px 14px;cursor:pointer;transition:all .2s}
+.btn-ghost:active{border-color:var(--accent2);color:var(--accent2)}
 
 /* Plan page */
 .plan-block{background:var(--surface);border:0.5px solid var(--border);border-radius:var(--radius);padding:14px;margin-bottom:10px}
@@ -113,26 +116,40 @@ input::placeholder,textarea::placeholder{color:var(--text3)}
 .plan-block-time{font-size:10px;font-family:'DM Mono',monospace;color:var(--text3)}
 .plan-row{display:flex;align-items:center;gap:8px;margin-bottom:8px}
 .plan-row:last-child{margin-bottom:0}
-.plan-tag{font-size:10px;font-weight:700;font-family:'DM Mono',monospace;color:var(--purple);min-width:22px}
+.plan-tag{font-size:10px;font-weight:700;font-family:'DM Mono',monospace;color:#6a52b8;min-width:22px}
 .plan-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
 
 /* Parking lot */
 .park-item{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:0.5px solid var(--border)}
 .park-item:last-child{border-bottom:none}
 .park-ts{font-size:10px;font-family:'DM Mono',monospace;color:var(--text3);white-space:nowrap;padding-top:2px}
-.park-text{flex:1;font-size:13px;line-height:1.5}
+.park-text{flex:1;font-size:13px;line-height:1.5;word-break:break-word}
 .park-del{background:none;border:none;cursor:pointer;color:var(--text3);padding:2px;line-height:1}
 .park-del svg{width:15px;height:15px;stroke:currentColor;stroke-width:1.8}
 .park-add-row{display:flex;gap:8px;margin-top:10px}
 .park-add-row input{flex:1}
-.park-add-btn{background:var(--surface2);border:0.5px solid var(--border2);border-radius:var(--radius-sm);color:var(--accent);cursor:pointer;padding:0 14px;font-size:18px;line-height:1;flex-shrink:0}
+.park-add-btn{background:var(--surface2);border:0.5px solid var(--border2);border-radius:var(--radius-sm);color:var(--accent2);cursor:pointer;padding:0 14px;font-size:18px;line-height:1;flex-shrink:0;font-weight:600}
+
+/* Shopping list */
+.shop-item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:0.5px solid var(--border)}
+.shop-item:last-child{border-bottom:none}
+.shop-check{width:22px;height:22px;border-radius:6px;border:0.5px solid var(--border2);background:var(--surface);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .2s}
+.shop-check.bought{background:var(--accent);border-color:var(--accent)}
+.shop-check svg{width:12px;height:12px;stroke:transparent;stroke-width:2.8}
+.shop-check.bought svg{stroke:#fff}
+.shop-text{flex:1;font-size:13px;line-height:1.5;word-break:break-word}
+.shop-text.bought{text-decoration:line-through;color:var(--text3)}
+.shop-del{background:none;border:none;cursor:pointer;color:var(--text3);padding:2px;line-height:1}
+.shop-del svg{width:15px;height:15px;stroke:currentColor;stroke-width:1.8}
 
 /* Streak */
 .streak-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:8px}
 .streak-cell{aspect-ratio:1;border-radius:5px;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:9px;font-family:'DM Mono',monospace;color:var(--text3)}
-.streak-cell.hit{background:rgba(200,240,96,.15);color:var(--accent)}
-.streak-cell.today{border:1.5px solid var(--accent)}
-.streak-big{font-size:56px;font-weight:700;font-family:'DM Mono',monospace;color:var(--accent);line-height:1;letter-spacing:-3px}
+.streak-cell.hit{background:var(--accent-soft);color:var(--accent2);font-weight:600}
+.streak-cell.today{border:1.5px solid var(--accent2)}
+.streak-cell.gym-hit{background:rgba(95,184,154,.20);color:#3a8a72;font-weight:600}
+.streak-big{font-size:56px;font-weight:700;font-family:'DM Mono',monospace;color:var(--accent2);line-height:1;letter-spacing:-3px}
+.streak-big.gym{color:#3a8a72}
 .streak-label{font-size:12px;color:var(--text2);margin-top:4px}
 
 /* Auth overlay */
@@ -140,20 +157,45 @@ input::placeholder,textarea::placeholder{color:var(--text3)}
 .auth-logo{font-size:48px;margin-bottom:24px}
 .auth-title{font-size:24px;font-weight:700;margin-bottom:8px;letter-spacing:-0.5px}
 .auth-sub{font-size:13px;color:var(--text2);margin-bottom:32px;line-height:1.6}
-.google-btn{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--surface);border:0.5px solid var(--border2);border-radius:var(--radius);padding:14px 24px;cursor:pointer;font-family:'Syne',sans-serif;font-size:14px;font-weight:600;color:var(--text);width:100%;max-width:300px;transition:border-color .2s}
-.google-btn:hover{border-color:var(--accent)}
+.google-btn{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--surface);border:0.5px solid var(--border2);border-radius:var(--radius);padding:14px 24px;cursor:pointer;font-family:'Syne',sans-serif;font-size:14px;font-weight:600;color:var(--text);width:100%;max-width:300px;transition:border-color .2s;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.google-btn:hover{border-color:var(--accent2)}
 .google-btn svg{width:20px;height:20px}
 
 /* Toast */
-.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--surface2);border:0.5px solid var(--border2);border-radius:20px;padding:8px 16px;font-size:12px;font-family:'DM Mono',monospace;opacity:0;transition:all .3s;pointer-events:none;white-space:nowrap;z-index:200}
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--surface);border:0.5px solid var(--border2);border-radius:20px;padding:8px 16px;font-size:12px;font-family:'DM Mono',monospace;opacity:0;transition:all .3s;pointer-events:none;white-space:nowrap;z-index:200;color:var(--text);box-shadow:0 4px 12px rgba(0,0,0,.08)}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-.toast.success{border-color:var(--teal);color:var(--teal)}
-.toast.error{border-color:var(--coral);color:var(--coral)}
+.toast.success{border-color:var(--teal);color:#3a8a72}
+.toast.error{border-color:var(--coral);color:#b85540}
 
 /* Inertia tip */
-.tip-box{background:rgba(184,169,248,.08);border:0.5px solid rgba(184,169,248,.2);border-radius:var(--radius-sm);padding:12px 14px;margin-top:12px}
-.tip-title{font-size:11px;font-weight:600;color:var(--purple);margin-bottom:4px}
-.tip-text{font-size:12px;color:rgba(184,169,248,.7);line-height:1.5}
+.tip-box{background:var(--purple-soft);border:0.5px solid rgba(165,148,216,.3);border-radius:var(--radius-sm);padding:12px 14px;margin-top:12px}
+.tip-title{font-size:11px;font-weight:600;color:#6a52b8;margin-bottom:4px}
+.tip-text{font-size:12px;color:#7866b0;line-height:1.5}
+
+/* Edit schedule page */
+.edit-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;padding-top:4px}
+.edit-header-title{font-size:18px;font-weight:700;letter-spacing:-0.3px}
+.edit-block{background:var(--surface);border:0.5px solid var(--border);border-radius:var(--radius);padding:14px;margin-bottom:10px}
+.edit-block-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.edit-block-num{font-size:10px;font-weight:700;font-family:'DM Mono',monospace;color:var(--text3);text-transform:uppercase;letter-spacing:.08em}
+.edit-block-actions{display:flex;gap:5px}
+.edit-block-actions button{width:30px;height:30px;border-radius:6px;border:0.5px solid var(--border2);background:var(--surface);color:var(--text2);cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;padding:0;font-family:'Syne',sans-serif}
+.edit-block-actions button:active{background:var(--surface2)}
+.edit-block-actions button:disabled{opacity:.3;cursor:not-allowed}
+.edit-block-actions .btn-del{color:var(--coral)}
+.edit-row{margin-bottom:9px}
+.edit-row label{display:block;font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;font-weight:600}
+.edit-row label .hint{color:var(--text3);font-weight:400;text-transform:none;letter-spacing:0;margin-left:4px}
+.edit-row input,.edit-row select{background:var(--surface2);border:0.5px solid var(--border2);border-radius:var(--radius-sm);color:var(--text);font-family:'Syne',sans-serif;font-size:13px;padding:8px 10px;width:100%;outline:none;transition:border-color .2s}
+.edit-row input:focus,.edit-row select:focus{border-color:var(--accent2)}
+.edit-row input[type=number]{font-family:'DM Mono',monospace}
+.edit-row-flex{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:9px}
+.edit-row-flex .edit-row{margin-bottom:0}
+.edit-checkbox-row{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text2);cursor:pointer;padding:6px 0}
+.edit-checkbox-row input{width:16px;height:16px;cursor:pointer;accent-color:var(--accent2)}
+.edit-actions{display:flex;gap:8px;margin-top:16px;margin-bottom:8px}
+.edit-actions .btn{flex:2}
+.edit-actions .btn-ghost{flex:1;text-align:center}
 
 /* Scrollbar */
 ::-webkit-scrollbar{width:0}
@@ -177,7 +219,7 @@ input::placeholder,textarea::placeholder{color:var(--text3)}
     <div class="header-top">
       <div>
         <div class="day-name" id="day-name">Monday</div>
-        <div class="date-str" id="date-str">10 MAY 2026</div>
+        <div class="date-str" id="date-str">11 MAY 2026</div>
       </div>
       <div style="text-align:right">
         <div class="clock" id="clock">07:00</div>
@@ -192,12 +234,12 @@ input::placeholder,textarea::placeholder{color:var(--text3)}
       <div class="metric-label">Streak</div>
     </div>
     <div class="metric">
-      <div class="metric-val" id="m-blocks">0/9</div>
-      <div class="metric-label">Blocks</div>
+      <div class="metric-val" id="m-gym" style="color:#3a8a72">0</div>
+      <div class="metric-label">Gym</div>
     </div>
     <div class="metric">
-      <div class="metric-val" id="m-pri">0/3</div>
-      <div class="metric-label">Tasks</div>
+      <div class="metric-val" id="m-blocks">0/–</div>
+      <div class="metric-label">Blocks</div>
     </div>
     <div class="metric">
       <div class="metric-val" id="m-park">0</div>
@@ -217,6 +259,7 @@ input::placeholder,textarea::placeholder{color:var(--text3)}
     <!-- SCHEDULE -->
     <div class="page active" id="page-schedule">
       <div id="schedule-list"></div>
+      <button class="btn-ghost" onclick="openEditSchedule()" style="width:100%;margin-top:12px;text-align:center">✎ Edit schedule</button>
       <div class="tip-box">
         <div class="tip-title">⚡ Inertia rule — when the block ends</div>
         <div class="tip-text">Don't try to finish. Go to Parking Lot, write where you are in 1 sentence, then stand up. That's your save point — not an abandon.</div>
@@ -277,22 +320,64 @@ input::placeholder,textarea::placeholder{color:var(--text3)}
         <div style="font-size:13px;color:var(--text2);margin-bottom:10px;line-height:1.5">Alarm fired mid-task? Write where you are in 1 sentence — then stand up.</div>
         <div id="park-list"></div>
         <div class="park-add-row">
-          <input type="text" id="park-input" placeholder="Where I left off… next step is…">
+          <input type="text" id="park-input" placeholder="Where I left off… next step is…" onkeydown="if(event.key==='Enter')addPark()">
           <button class="park-add-btn" onclick="addPark()">+</button>
         </div>
       </div>
       <button class="btn-ghost" onclick="sendPrompt('I have a problem I parked mid-way. Help me think through the next step.')" style="width:100%;text-align:center">Resume a parked problem with AI ↗</button>
     </div>
 
+    <!-- SHOPPING LIST -->
+    <div class="page" id="page-shopping">
+      <div class="card">
+        <div class="card-title">Shopping list</div>
+        <div style="font-size:13px;color:var(--text2);margin-bottom:10px;line-height:1.5">Things to pick up when you're out. Check them off as you buy.</div>
+        <div id="shop-list"></div>
+        <div class="park-add-row">
+          <input type="text" id="shop-input" placeholder="Add an item…" onkeydown="if(event.key==='Enter')addShop()">
+          <button class="park-add-btn" onclick="addShop()">+</button>
+        </div>
+      </div>
+      <button class="btn-ghost" onclick="clearBoughtShop()" style="width:100%;text-align:center;display:none" id="shop-clear-btn">Clear bought items</button>
+    </div>
+
+    <!-- EDIT SCHEDULE -->
+    <div class="page" id="page-edit-schedule">
+      <div class="edit-header">
+        <div class="edit-header-title">Edit schedule</div>
+      </div>
+      <div style="font-size:12px;color:var(--text2);line-height:1.5;margin-bottom:14px">Rearrange, edit, add, or remove blocks. Use ↑ ↓ to reorder. Today's check-marks follow each block.</div>
+
+      <div id="edit-blocks-list"></div>
+
+      <button class="btn-ghost" onclick="addEditBlock()" style="width:100%;margin-top:4px;text-align:center">+ Add new block</button>
+
+      <div class="edit-actions">
+        <button class="btn" onclick="saveEditBlocks()">Save schedule</button>
+        <button class="btn-ghost" onclick="cancelEdit()">Cancel</button>
+      </div>
+    </div>
+
     <!-- STREAK -->
     <div class="page" id="page-streak">
       <div class="card">
+        <div class="card-title">Daily streak</div>
         <div class="streak-big" id="streak-big">0</div>
         <div class="streak-label">day streak</div>
-        <div style="font-size:12px;color:var(--text3);margin-top:6px">6 of 9 blocks = a winning day</div>
+        <div style="font-size:12px;color:var(--text3);margin-top:6px" id="winning-day-text">6 of 9 blocks = a winning day</div>
         <div class="streak-grid" id="streak-grid"></div>
         <button class="btn-ghost" onclick="markTodayDone()" style="margin-top:14px;width:100%;text-align:center">Mark today as done ✓</button>
       </div>
+
+      <div class="card">
+        <div class="card-title">Gym streak</div>
+        <div class="streak-big gym" id="gym-streak-big">0</div>
+        <div class="streak-label">day gym streak</div>
+        <div style="font-size:12px;color:var(--text3);margin-top:6px">Auto-tracked when the 12 PM gym block is checked. Manual toggle below.</div>
+        <div class="streak-grid" id="gym-streak-grid"></div>
+        <button class="btn-ghost" onclick="toggleGymToday()" style="margin-top:14px;width:100%;text-align:center">Toggle today's gym day</button>
+      </div>
+
       <div class="tip-box">
         <div class="tip-title">Why streaks work for you</div>
         <div class="tip-text">You respond to observation force. The streak IS that observer. Breaking it feels worse than any skipped task — use that instinct, it's an asset.</div>
@@ -314,6 +399,10 @@ input::placeholder,textarea::placeholder{color:var(--text3)}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg>
       Parking
     </button>
+    <button class="tab-btn" onclick="showTab('shopping',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      Shopping
+    </button>
     <button class="tab-btn" onclick="showTab('streak',this)">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2c0 6-6 8-6 13a6 6 0 0 0 12 0c0-5-6-7-6-13z"/><path d="M12 12c0 3-2 4-2 6a2 2 0 0 0 4 0c0-2-2-3-2-6z"/></svg>
       Streak
@@ -327,25 +416,37 @@ input::placeholder,textarea::placeholder{color:var(--text3)}
 const CLIENT_ID = '1066037460295-00hjg5vqectqn64hlk6s1thmr8ctveva.apps.googleusercontent.com';
 const SHEET_ID  = '1jnF1icsw4hpzhh08zoLCDfddb7wdwvm-L2OxIwtPHls';
 const SCOPES    = 'https://www.googleapis.com/auth/spreadsheets';
+const TOKEN_KEY = 'dos_gtoken';
+const TOKEN_EXP = 'dos_gtoken_exp';
 
-const BLOCKS = [
-  {time:'6:15 AM',    title:'Wake up — no phone',      sub:'Water · stretch · no scrolling',              color:'#4ecfaa', hour:6.25,  pri:null},
-  {time:'6:30 AM',    title:'Hygiene + breakfast',      sub:'Proper meal · no desk eating',                color:'#4ecfaa', hour:6.5,   pri:null},
-  {time:'7:00 AM',    title:'Plan the day',             sub:'Review tonight\'s priorities · confirm the 3',color:'#4ecfaa', hour:7,     pri:null},
-  {time:'7:15–9:15',  title:'Deep work — block 1',      sub:'Hardest task first · notifs OFF',             color:'#b8a9f8', hour:7.25,  pri:'p1'},
-  {time:'9:30 AM',    title:'Meetings + comms',         sub:'Team sync · emails · WhatsApp batch',         color:'#60a8f0', hour:9.5,   pri:null},
-  {time:'12:00 PM',   title:'Gym — non-negotiable',     sub:'60 min · cooldown last 10 min',               color:'#f5c842', hour:12,    pri:null},
-  {time:'1:15 PM',    title:'Shower + lunch',           sub:'No screen · sit and eat',                     color:'#f5c842', hour:13.25, pri:null},
-  {time:'2:00–4:00',  title:'Deep work — block 2',      sub:'P2 first · P3 if done early',                 color:'#b8a9f8', hour:14,    pri:'p2p3'},
-  {time:'4:00 PM',    title:'Admin sweep',              sub:'Comms · follow-ups · 30 min max',             color:'#60a8f0', hour:16,    pri:null},
+const DEFAULT_BLOCKS = [
+  {time:'6:15 AM',    title:'Wake up — no phone',      sub:'Water · stretch · no scrolling',              color:'#5fb89a', hour:6.25,  pri:null, isGym:false},
+  {time:'6:30 AM',    title:'Hygiene + breakfast',      sub:'Proper meal · no desk eating',                color:'#5fb89a', hour:6.5,   pri:null, isGym:false},
+  {time:'7:00 AM',    title:'Plan the day',             sub:'Review tonight\'s priorities · confirm the 3',color:'#5fb89a', hour:7,     pri:null, isGym:false},
+  {time:'7:15–9:15',  title:'Deep work — block 1',      sub:'Hardest task first · notifs OFF',             color:'#a594d8', hour:7.25,  pri:'p1', isGym:false},
+  {time:'9:30 AM',    title:'Meetings + comms',         sub:'Team sync · emails · WhatsApp batch',         color:'#7ab6e0', hour:9.5,   pri:null, isGym:false},
+  {time:'12:00 PM',   title:'Gym — non-negotiable',     sub:'60 min · cooldown last 10 min',               color:'#e8b04d', hour:12,    pri:null, isGym:true},
+  {time:'1:15 PM',    title:'Shower + lunch',           sub:'No screen · sit and eat',                     color:'#e8b04d', hour:13.25, pri:null, isGym:false},
+  {time:'2:00–4:00',  title:'Deep work — block 2',      sub:'P2 first · P3 if done early',                 color:'#a594d8', hour:14,    pri:'p2p3', isGym:false},
+  {time:'4:00 PM',    title:'Admin sweep',              sub:'Comms · follow-ups · 30 min max',             color:'#7ab6e0', hour:16,    pri:null, isGym:false},
 ];
+
+let BLOCKS = DEFAULT_BLOCKS.map(b=>({...b}));
+
+let GYM_BLOCK_IDX = BLOCKS.findIndex(b=>b.isGym);
+
+function winningThreshold(){
+  return Math.max(1, Math.ceil(BLOCKS.length * 2 / 3));
+}
 
 let token = null;
 let state = {
-  blocks: Array(9).fill(false),
+  blocks: Array(BLOCKS.length).fill(false),
   plan: {p1:'',p2:'',p3:'',reflect:''},
   parks: [],
+  shopping: [],          // {ts, text, bought}
   streakDays: [],
+  gymDays: [],
   lastDay: ''
 };
 
@@ -355,21 +456,53 @@ function todayStr(){
 }
 
 // ── Google Identity ──────────────────────────────────────────
-function signIn(){
-  google.accounts.oauth2.initTokenClient({
+let tokenClient = null;
+
+function initAuth(){
+  tokenClient = google.accounts.oauth2.initTokenClient({
     client_id: CLIENT_ID,
     scope: SCOPES,
+    prompt: '',
     callback: async(resp)=>{
-      if(resp.error){showToast('Sign-in failed','error');return;}
+      if(resp.error){
+        document.getElementById('auth-overlay').style.display='flex';
+        return;
+      }
       token = resp.access_token;
-      document.getElementById('auth-overlay').style.display='none';
-      document.getElementById('app').style.display='flex';
-      await ensureSheetStructure();
-      await loadFromSheet();
-      startApp();
+      localStorage.setItem(TOKEN_KEY, token);
+      localStorage.setItem(TOKEN_EXP, Date.now() + 55*60*1000);
+      showApp();
     }
-  }).requestAccessToken();
+  });
+
+  const savedToken = localStorage.getItem(TOKEN_KEY);
+  const savedExp   = parseInt(localStorage.getItem(TOKEN_EXP)||'0');
+  if(savedToken && Date.now() < savedExp){
+    token = savedToken;
+    showApp();
+  } else {
+    tokenClient.requestAccessToken({prompt:'none'});
+  }
 }
+
+function signIn(){
+  tokenClient.requestAccessToken({prompt:'consent'});
+}
+
+async function showApp(){
+  document.getElementById('auth-overlay').style.display='none';
+  document.getElementById('app').style.display='flex';
+  await ensureSheetStructure();
+  await loadFromSheet();
+  startApp();
+}
+
+setInterval(()=>{
+  const exp = parseInt(localStorage.getItem(TOKEN_EXP)||'0');
+  if(token && Date.now() > exp - 5*60*1000){
+    tokenClient && tokenClient.requestAccessToken({prompt:'none'});
+  }
+}, 60*1000);
 
 // ── Sheet helpers ────────────────────────────────────────────
 async function sheetGet(range){
@@ -388,11 +521,10 @@ async function sheetSet(range, values){
   );
 }
 
-async function sheetAppend(range, values){
+async function sheetClear(range){
   await fetch(
-    `https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values/${encodeURIComponent(range)}:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`,
-    {method:'POST',headers:{Authorization:`Bearer ${token}`,'Content-Type':'application/json'},
-     body:JSON.stringify({range,majorDimension:'ROWS',values})}
+    `https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values/${encodeURIComponent(range)}:clear`,
+    {method:'POST',headers:{Authorization:`Bearer ${token}`}}
   );
 }
 
@@ -403,7 +535,7 @@ async function ensureSheetStructure(){
       {headers:{Authorization:`Bearer ${token}`}}
     )).json();
     const names = meta.sheets.map(s=>s.properties.title);
-    const needed = ['State','Plan','Parking','Streak'];
+    const needed = ['State','Plan','Parking','Streak','GymStreak','Shopping','Blocks'];
     const toCreate = needed.filter(n=>!names.includes(n));
     if(toCreate.length){
       await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}:batchUpdate`,
@@ -415,12 +547,18 @@ async function ensureSheetStructure(){
     await sheetSet('Plan!A1:D1',[['p1','p2','p3','reflect']]);
     await sheetSet('Parking!A1:B1',[['timestamp','text']]);
     await sheetSet('Streak!A1:A1',[['date']]);
+    await sheetSet('GymStreak!A1:A1',[['date']]);
+    await sheetSet('Shopping!A1:C1',[['timestamp','text','bought']]);
+    await sheetSet('Blocks!A1:G1',[['time','title','sub','color','hour','pri','isGym']]);
   } catch(e){ console.error(e); }
 }
 
 async function loadFromSheet(){
   setSyncStatus('syncing');
   try {
+    // Load schedule blocks first (everything else depends on BLOCKS.length)
+    await loadBlocksFromSheet();
+
     // State (blocks + lastDay)
     const stateData = await sheetGet('State!A:B');
     const rows = stateData.values||[];
@@ -430,11 +568,17 @@ async function loadFromSheet(){
     if(map.blocks){
       try{ state.blocks = JSON.parse(map.blocks); }catch(e){}
     }
-    // Reset if new day
+    // Reset blocks if new day
     if(state.lastDay !== todayStr()){
-      state.blocks = Array(9).fill(false);
+      state.blocks = Array(BLOCKS.length).fill(false);
       state.lastDay = todayStr();
       await saveStateToSheet();
+    }
+    // Pad/truncate state.blocks if BLOCKS length changed since last save
+    if(state.blocks.length !== BLOCKS.length){
+      const next = Array(BLOCKS.length).fill(false);
+      for(let i=0;i<Math.min(state.blocks.length, BLOCKS.length);i++) next[i] = state.blocks[i];
+      state.blocks = next;
     }
 
     // Plan
@@ -449,6 +593,18 @@ async function loadFromSheet(){
     // Streak
     const strData = await sheetGet('Streak!A2:A');
     state.streakDays = (strData.values||[]).map(r=>r[0]).filter(Boolean);
+
+    // Gym streak
+    const gymData = await sheetGet('GymStreak!A2:A');
+    state.gymDays = (gymData.values||[]).map(r=>r[0]).filter(Boolean);
+
+    // Shopping
+    const shopData = await sheetGet('Shopping!A2:C');
+    state.shopping = (shopData.values||[]).map(r=>({
+      ts: r[0]||Date.now().toString(),
+      text: r[1]||'',
+      bought: (r[2]||'').toString().toLowerCase()==='true'
+    })).reverse();
 
     setSyncStatus('ok');
   } catch(e){
@@ -473,20 +629,66 @@ async function savePlanToSheet(){
 }
 
 async function saveParkToSheet(){
+  await sheetClear('Parking!A2:B');
   const rows = [['timestamp','text'], ...state.parks.slice().reverse().map(p=>[p.ts, p.text])];
   await sheetSet('Parking!A1:B'+(rows.length), rows);
 }
 
 async function saveStreakToSheet(){
+  await sheetClear('Streak!A2:A');
   const rows = [['date'], ...state.streakDays.map(d=>[d])];
   await sheetSet('Streak!A1:A'+rows.length, rows);
+}
+
+async function saveGymStreakToSheet(){
+  await sheetClear('GymStreak!A2:A');
+  const rows = [['date'], ...state.gymDays.map(d=>[d])];
+  await sheetSet('GymStreak!A1:A'+rows.length, rows);
+}
+
+async function saveShoppingToSheet(){
+  await sheetClear('Shopping!A2:C');
+  const rows = [['timestamp','text','bought'], ...state.shopping.slice().reverse().map(s=>[s.ts, s.text, s.bought?'TRUE':'FALSE'])];
+  await sheetSet('Shopping!A1:C'+rows.length, rows);
+}
+
+async function loadBlocksFromSheet(){
+  const data = await sheetGet('Blocks!A2:G');
+  const rows = (data.values || []).filter(r=>r[0] || r[1]); // skip blank rows
+  if(rows.length === 0){
+    // First run — seed defaults into the sheet
+    BLOCKS = DEFAULT_BLOCKS.map(b=>({...b}));
+    await saveBlocksToSheet();
+  } else {
+    BLOCKS = rows.map(r=>({
+      time:  r[0] || '',
+      title: r[1] || '',
+      sub:   r[2] || '',
+      color: r[3] || '#9ec963',
+      hour:  isNaN(parseFloat(r[4])) ? 0 : parseFloat(r[4]),
+      pri:   (r[5] && r[5].length) ? r[5] : null,
+      isGym: (r[6]||'').toString().toLowerCase()==='true'
+    }));
+  }
+  GYM_BLOCK_IDX = BLOCKS.findIndex(b=>b.isGym);
+}
+
+async function saveBlocksToSheet(){
+  await sheetClear('Blocks!A2:G');
+  const rows = [
+    ['time','title','sub','color','hour','pri','isGym'],
+    ...BLOCKS.map(b=>[b.time, b.title, b.sub, b.color, b.hour.toString(), b.pri||'', b.isGym?'TRUE':'FALSE'])
+  ];
+  await sheetSet('Blocks!A1:G'+rows.length, rows);
 }
 
 // ── App logic ────────────────────────────────────────────────
 function startApp(){
   renderSchedule();
   renderParking();
+  renderShopping();
   renderStreak();
+  renderGymStreak();
   loadPlanInputs();
   updateMetrics();
   updateClock();
@@ -510,10 +712,10 @@ function renderSchedule(){
     const isCur=i===cur;
     let chips='';
     if(b.pri==='p1'&&state.plan.p1)
-      chips=`<div class="pri-chip">P1 — ${state.plan.p1}</div>`;
+      chips=`<div class="pri-chip">P1 — ${escapeHtml(state.plan.p1)}</div>`;
     if(b.pri==='p2p3'){
-      if(state.plan.p2) chips+=`<div class="pri-chip">P2 — ${state.plan.p2}</div>`;
-      if(state.plan.p3) chips+=`<div class="pri-chip" style="margin-top:4px">P3 — ${state.plan.p3}</div>`;
+      if(state.plan.p2) chips+=`<div class="pri-chip">P2 — ${escapeHtml(state.plan.p2)}</div>`;
+      if(state.plan.p3) chips+=`<div class="pri-chip" style="margin-top:4px">P3 — ${escapeHtml(state.plan.p3)}</div>`;
     }
     const div=document.createElement('div');
     div.className='block-item';
@@ -544,13 +746,30 @@ async function toggleBlock(i){
   updateMetrics();
   setSyncStatus('syncing');
   await saveStateToSheet();
+
+  // Auto-track gym streak when the gym block is toggled
+  if(i===GYM_BLOCK_IDX){
+    const td=todayStr();
+    if(state.blocks[i] && !state.gymDays.includes(td)){
+      state.gymDays.push(td);
+      await saveGymStreakToSheet();
+      renderGymStreak();
+      showToast('Gym day locked in 💪','success');
+    } else if(!state.blocks[i] && state.gymDays.includes(td)){
+      state.gymDays = state.gymDays.filter(d=>d!==td);
+      await saveGymStreakToSheet();
+      renderGymStreak();
+    }
+  }
+
   setSyncStatus('ok');
-  if(state.blocks.filter(Boolean).length>=6) await markTodayDone();
+  if(state.blocks.filter(Boolean).length >= winningThreshold()) await markTodayDone();
 }
 
 function updateProgress(){
   const done=state.blocks.filter(Boolean).length;
-  const pct=Math.round(done/9*100);
+  const total=BLOCKS.length||1;
+  const pct=Math.round(done/total*100);
   document.getElementById('prog-fill').style.width=pct+'%';
   document.getElementById('prog-pct').textContent=pct+'%';
 }
@@ -591,7 +810,7 @@ function renderParking(){
     row.className='park-item';
     row.innerHTML=`
       <div class="park-ts">${timeStr}</div>
-      <div class="park-text">${p.text}</div>
+      <div class="park-text">${escapeHtml(p.text)}</div>
       <button class="park-del" onclick="delPark(${i})" aria-label="Delete">
         <svg viewBox="0 0 24 24" fill="none"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>
       </button>`;
@@ -619,6 +838,76 @@ async function delPark(i){
   await saveParkToSheet();
 }
 
+// ── Shopping list ────────────────────────────────────────────
+function renderShopping(){
+  const el=document.getElementById('shop-list');
+  if(!el)return;
+  const clearBtn=document.getElementById('shop-clear-btn');
+  if(!state.shopping.length){
+    el.innerHTML='<div style="font-size:13px;color:var(--text3);padding:8px 0">Empty. Add items as they come to mind.</div>';
+    if(clearBtn) clearBtn.style.display='none';
+    return;
+  }
+  el.innerHTML='';
+  state.shopping.forEach((s,i)=>{
+    const row=document.createElement('div');
+    row.className='shop-item';
+    row.innerHTML=`
+      <button class="shop-check${s.bought?' bought':''}" onclick="toggleShop(${i})" aria-label="Toggle bought">
+        <svg viewBox="0 0 24 24" fill="none"><polyline points="20 6 9 17 4 12"/></svg>
+      </button>
+      <div class="shop-text${s.bought?' bought':''}">${escapeHtml(s.text)}</div>
+      <button class="shop-del" onclick="delShop(${i})" aria-label="Delete">
+        <svg viewBox="0 0 24 24" fill="none"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+      </button>`;
+    el.appendChild(row);
+  });
+  if(clearBtn){
+    const anyBought = state.shopping.some(s=>s.bought);
+    clearBtn.style.display = anyBought ? 'block' : 'none';
+  }
+}
+
+async function addShop(){
+  const inp=document.getElementById('shop-input');
+  const val=inp.value.trim();
+  if(!val)return;
+  state.shopping.unshift({ts:Date.now().toString(),text:val,bought:false});
+  inp.value='';
+  renderShopping();
+  setSyncStatus('syncing');
+  await saveShoppingToSheet();
+  setSyncStatus('ok');
+}
+
+async function toggleShop(i){
+  state.shopping[i].bought = !state.shopping[i].bought;
+  renderShopping();
+  setSyncStatus('syncing');
+  await saveShoppingToSheet();
+  setSyncStatus('ok');
+}
+
+async function delShop(i){
+  state.shopping.splice(i,1);
+  renderShopping();
+  setSyncStatus('syncing');
+  await saveShoppingToSheet();
+  setSyncStatus('ok');
+}
+
+async function clearBoughtShop(){
+  const before = state.shopping.length;
+  state.shopping = state.shopping.filter(s=>!s.bought);
+  if(state.shopping.length === before) return;
+  renderShopping();
+  setSyncStatus('syncing');
+  await saveShoppingToSheet();
+  setSyncStatus('ok');
+  showToast('Bought items cleared ✓','success');
+}
+
+// ── Streaks ──────────────────────────────────────────────────
 function renderStreak(){
   const grid=document.getElementById('streak-grid');
   if(!grid)return;
@@ -636,6 +925,27 @@ function renderStreak(){
   }
   const sc=calcStreak();
   ['streak-big','m-streak'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=sc;});
+  const wd=document.getElementById('winning-day-text');
+  if(wd) wd.textContent = winningThreshold()+' of '+BLOCKS.length+' blocks = a winning day';
+}
+
+function renderGymStreak(){
+  const grid=document.getElementById('gym-streak-grid');
+  if(!grid)return;
+  grid.innerHTML='';
+  const today=todayStr();
+  for(let i=27;i>=0;i--){
+    const d=new Date();d.setDate(d.getDate()-i);
+    const ds=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+    const hit=state.gymDays.includes(ds);
+    const isToday=ds===today;
+    const cell=document.createElement('div');
+    cell.className='streak-cell'+(hit?' gym-hit':'')+(isToday?' today':'');
+    cell.textContent=d.getDate();
+    grid.appendChild(cell);
+  }
+  const sc=calcGymStreak();
+  ['gym-streak-big','m-gym'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=sc;});
 }
 
 function calcStreak(){
@@ -643,8 +953,22 @@ function calcStreak(){
   const d=new Date();
   while(true){
     const ds=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-    const autoToday=ds===todayStr()&&state.blocks.filter(Boolean).length>=6;
+    const autoToday=ds===todayStr()&&state.blocks.filter(Boolean).length>=winningThreshold();
     if(state.streakDays.includes(ds)||autoToday){s++;d.setDate(d.getDate()-1);}
+    else break;
+  }
+  return s;
+}
+
+function calcGymStreak(){
+  // Count back from today (or yesterday if today not yet a gym day so rest day doesn't read 0)
+  let s=0;
+  const d=new Date();
+  const td=todayStr();
+  if(!state.gymDays.includes(td)) d.setDate(d.getDate()-1);
+  while(true){
+    const ds=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+    if(state.gymDays.includes(ds)){s++;d.setDate(d.getDate()-1);}
     else break;
   }
   return s;
@@ -663,12 +987,209 @@ async function markTodayDone(){
   }
 }
 
+async function toggleGymToday(){
+  const td=todayStr();
+  setSyncStatus('syncing');
+  if(state.gymDays.includes(td)){
+    state.gymDays = state.gymDays.filter(d=>d!==td);
+    showToast('Gym day removed','');
+  } else {
+    state.gymDays.push(td);
+    showToast('Gym day locked in 💪','success');
+  }
+  await saveGymStreakToSheet();
+  renderGymStreak();
+  setSyncStatus('ok');
+}
+
 function updateMetrics(){
   const bd=state.blocks.filter(Boolean).length;
-  const pd=[state.plan.p1,state.plan.p2,state.plan.p3].filter(p=>p&&p.trim()).length;
-  document.getElementById('m-blocks').textContent=bd+'/9';
-  document.getElementById('m-pri').textContent=pd+'/3';
+  document.getElementById('m-blocks').textContent=bd+'/'+BLOCKS.length;
   document.getElementById('m-park').textContent=state.parks.length;
+  // m-streak and m-gym are populated by renderStreak / renderGymStreak
+}
+
+// ── Edit schedule ────────────────────────────────────────────
+const EDIT_COLORS = [
+  {value:'#5fb89a', label:'Mint'},
+  {value:'#a594d8', label:'Lavender'},
+  {value:'#e8b04d', label:'Mustard'},
+  {value:'#7ab6e0', label:'Sky'},
+  {value:'#e58973', label:'Coral'},
+  {value:'#9ec963', label:'Sage'},
+];
+let editBlocks = [];
+let editChecks = [];
+
+function openEditSchedule(){
+  editBlocks = BLOCKS.map(b=>({...b}));
+  editChecks = state.blocks.slice();
+  // Pad editChecks if blocks length doesn't match (shouldn't happen but safe)
+  while(editChecks.length < editBlocks.length) editChecks.push(false);
+  editChecks.length = editBlocks.length;
+  renderEditBlocks();
+  // Switch to edit page (no tab button is active for this page)
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(t=>t.classList.remove('active'));
+  document.getElementById('page-edit-schedule').classList.add('active');
+}
+
+function renderEditBlocks(){
+  const el = document.getElementById('edit-blocks-list');
+  if(!el) return;
+  el.innerHTML = '';
+  if(editBlocks.length === 0){
+    el.innerHTML = '<div style="font-size:13px;color:var(--text3);padding:14px;text-align:center;background:var(--surface);border-radius:var(--radius);border:0.5px solid var(--border)">No blocks. Add one to get started.</div>';
+    return;
+  }
+  editBlocks.forEach((b, i)=>{
+    const div = document.createElement('div');
+    div.className = 'edit-block';
+    const colorOpts = EDIT_COLORS.map(c=>`<option value="${c.value}" ${b.color===c.value?'selected':''}>${c.label}</option>`).join('');
+    const priVal = b.pri || '';
+    div.innerHTML = `
+      <div class="edit-block-header">
+        <div class="edit-block-num">Block ${i+1}</div>
+        <div class="edit-block-actions">
+          <button onclick="moveEditBlock(${i},-1)" ${i===0?'disabled':''} aria-label="Move up">↑</button>
+          <button onclick="moveEditBlock(${i},1)" ${i===editBlocks.length-1?'disabled':''} aria-label="Move down">↓</button>
+          <button class="btn-del" onclick="delEditBlock(${i})" aria-label="Delete">✕</button>
+        </div>
+      </div>
+      <div class="edit-row">
+        <label>Time label</label>
+        <input type="text" value="${escapeHtml(b.time)}" oninput="updateEditBlock(${i},'time',this.value)" placeholder="e.g. 6:15 AM">
+      </div>
+      <div class="edit-row">
+        <label>Start hour <span class="hint">(24h, 6.25 = 6:15 AM, 14 = 2 PM)</span></label>
+        <input type="number" step="0.25" min="0" max="23.99" value="${b.hour}" oninput="updateEditBlock(${i},'hour',parseFloat(this.value))">
+      </div>
+      <div class="edit-row">
+        <label>Title</label>
+        <input type="text" value="${escapeHtml(b.title)}" oninput="updateEditBlock(${i},'title',this.value)">
+      </div>
+      <div class="edit-row">
+        <label>Subtitle</label>
+        <input type="text" value="${escapeHtml(b.sub)}" oninput="updateEditBlock(${i},'sub',this.value)" placeholder="optional">
+      </div>
+      <div class="edit-row-flex">
+        <div class="edit-row" style="margin-bottom:0">
+          <label>Color</label>
+          <select onchange="updateEditBlock(${i},'color',this.value)">${colorOpts}</select>
+        </div>
+        <div class="edit-row" style="margin-bottom:0">
+          <label>Priority slot</label>
+          <select onchange="updateEditBlock(${i},'pri',this.value||null)">
+            <option value="" ${!priVal?'selected':''}>None</option>
+            <option value="p1" ${priVal==='p1'?'selected':''}>P1 task</option>
+            <option value="p2p3" ${priVal==='p2p3'?'selected':''}>P2 / P3 tasks</option>
+          </select>
+        </div>
+      </div>
+      <label class="edit-checkbox-row">
+        <input type="checkbox" ${b.isGym?'checked':''} onchange="updateEditBlock(${i},'isGym',this.checked)">
+        Gym block (auto-tracks gym streak when checked)
+      </label>
+    `;
+    el.appendChild(div);
+  });
+}
+
+function updateEditBlock(i, field, value){
+  if(!editBlocks[i]) return;
+  if(field === 'isGym' && value){
+    // Only one block can be gym — clear it from others
+    editBlocks.forEach((b, idx)=>{ if(idx !== i) b.isGym = false; });
+    editBlocks[i].isGym = true;
+    renderEditBlocks(); // re-render so other checkboxes show unchecked
+    return;
+  }
+  if(field === 'hour' && (isNaN(value) || value === null)) value = 0;
+  editBlocks[i][field] = value;
+}
+
+function addEditBlock(){
+  editBlocks.push({
+    time: '12:00 PM',
+    title: 'New block',
+    sub: '',
+    color: '#9ec963',
+    hour: 12,
+    pri: null,
+    isGym: false
+  });
+  editChecks.push(false);
+  renderEditBlocks();
+  // Scroll to the new block
+  setTimeout(()=>{
+    const list = document.getElementById('edit-blocks-list');
+    if(list && list.lastElementChild) list.lastElementChild.scrollIntoView({behavior:'smooth',block:'center'});
+  }, 50);
+}
+
+function delEditBlock(i){
+  if(!confirm('Delete this block?')) return;
+  editBlocks.splice(i, 1);
+  editChecks.splice(i, 1);
+  renderEditBlocks();
+}
+
+function moveEditBlock(i, dir){
+  const j = i + dir;
+  if(j < 0 || j >= editBlocks.length) return;
+  [editBlocks[i], editBlocks[j]] = [editBlocks[j], editBlocks[i]];
+  [editChecks[i], editChecks[j]] = [editChecks[j], editChecks[i]];
+  renderEditBlocks();
+}
+
+async function saveEditBlocks(){
+  if(editBlocks.length === 0){
+    showToast('Add at least one block', 'error');
+    return;
+  }
+  // Basic validation
+  for(let i=0; i<editBlocks.length; i++){
+    const b = editBlocks[i];
+    if(!b.title || !b.title.trim()){
+      showToast('Block '+(i+1)+' needs a title', 'error');
+      return;
+    }
+    if(typeof b.hour !== 'number' || isNaN(b.hour) || b.hour < 0 || b.hour >= 24){
+      showToast('Block '+(i+1)+' has an invalid start hour', 'error');
+      return;
+    }
+  }
+  // Commit
+  BLOCKS = editBlocks.map(b=>({...b}));
+  GYM_BLOCK_IDX = BLOCKS.findIndex(b=>b.isGym);
+  state.blocks = editChecks.slice();
+  state.lastDay = todayStr();
+
+  setSyncStatus('syncing');
+  try {
+    await saveBlocksToSheet();
+    await saveStateToSheet();
+    setSyncStatus('ok');
+    showToast('Schedule saved ✓', 'success');
+  } catch(e){
+    setSyncStatus('error');
+    showToast('Save failed — try again', 'error');
+    console.error(e);
+    return;
+  }
+
+  renderSchedule();
+  updateMetrics();
+  renderStreak();
+  renderGymStreak();
+  // Go back to schedule tab
+  showTab('schedule', document.querySelector('.tab-btn'));
+}
+
+function cancelEdit(){
+  editBlocks = [];
+  editChecks = [];
+  showTab('schedule', document.querySelector('.tab-btn'));
 }
 
 function showTab(name,btn){
@@ -705,11 +1226,15 @@ function updateClock(){
   if(ds)ds.textContent=now.getDate()+' '+months[now.getMonth()].toUpperCase()+' '+now.getFullYear();
 }
 
+function escapeHtml(s){
+  return (s||'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
 function sendPrompt(text){
   window.parent.postMessage({type:'sendPrompt',text},'*');
 }
 </script>
 
-<script src="https://accounts.google.com/gsi/client" async></script>
+<script src="https://accounts.google.com/gsi/client" async onload="initAuth()"></script>
 </body>
 </html>
